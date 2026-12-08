@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Native and custom accessible dropdown UI upgrade.">
+<title>Dropdown UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>DROPDOWN UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="demo-card">
+    <h2>Native Select Dropdown</h2>
+    <div class="native-wrap">
+      <select id="nativeSelect" aria-label="Native select dropdown">
+        <option value="" disabled>Select Menu</option>
+        <option value="home">Home</option>
+        <option value="about">About</option>
+        <option value="services" selected>Services</option>
+        <option value="contact">Contact</option>
+      </select>
+    </div>
+    <p class="selection-note" id="nativeNote" aria-live="polite"></p>
+  </section>
+
+  <div class="upgrade-label">👇 UPGRADE TO THIS 👇</div>
+
+  <section class="demo-card custom-card">
+    <h2>Custom Select Dropdown</h2>
+    <div class="custom-select" id="customSelect">
+      <button class="select-trigger" id="selectTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="selectOptions">
+        <span class="trigger-icon" id="triggerIcon" aria-hidden="true">☰</span>
+        <span class="trigger-label" id="triggerLabel">Select Menu</span>
+        <span class="chevron" aria-hidden="true"></span>
+      </button>
+      <ul class="options" id="selectOptions" role="listbox" aria-label="Choose a page" hidden>
+        <li role="option" aria-selected="false" data-value="home" tabindex="-1"><span class="option-icon">⌂</span>Home</li>
+        <li role="option" aria-selected="false" data-value="about" tabindex="-1"><span class="option-icon">ⓘ</span>About</li>
+        <li role="option" aria-selected="false" data-value="services" tabindex="-1"><span class="option-icon">ϟ</span>Services</li>
+        <li role="option" aria-selected="false" data-value="contact" tabindex="-1"><span class="option-icon">♧</span>Contact</li>
+      </ul>
+    </div>
+    <p class="selection-note" id="customNote" aria-live="polite"></p>
+  </section>
+
+  <section class="code-panels" aria-label="HTML and CSS source previews">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="custom-select"&gt;
+  &lt;button class="select-trigger"
+    aria-haspopup="listbox"
+    aria-expanded="false"&gt;
+    &lt;span class="trigger-icon"&gt;☰&lt;/span&gt;
+    &lt;span class="trigger-label"&gt;Select Menu&lt;/span&gt;
+    &lt;span class="chevron"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;ul class="options" role="listbox"&gt;
+    &lt;li role="option" data-value="home"&gt;⌂ Home&lt;/li&gt;
+    &lt;li role="option" data-value="about"&gt;ⓘ About&lt;/li&gt;
+    &lt;li role="option" data-value="services"&gt;ϟ Services&lt;/li&gt;
+    &lt;li role="option" data-value="contact"&gt;♧ Contact&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.custom-select { position: relative; }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6e6ed;
+  border-radius: 10px;
+  background: #fff;
+}
+.options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0; right: 0;
+  background: #fff;
+  box-shadow: 0 8px 20px #25243a18;
+}
+.options li:hover { background: #f2f1f7; }</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI UPGRADES</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
